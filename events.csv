@@ -1,0 +1,25 @@
+event_id,ticket_id,type,at,actor
+E-001,T-101,created,2026-03-02 09:30,customer
+E-002,T-101,reply,2026-03-02 14:10,agent
+E-002,T-101,reply,2026-03-02 14:10,agent
+E-003,T-101,solved,2026-03-02 15:00,agent
+E-010,T-102,created,2026-03-06 17:30,customer
+E-011,T-102,customer_msg,2026-03-06 17:45,customer
+E-012,T-102,reply,2026-03-07 10:15,agent
+E-013,T-102,solved,2026-03-07 11:00,agent
+E-020,T-103,created,2026-03-07 17:50,customer
+E-021,T-103,reply,2026-03-09 09:20,agent
+E-022,T-103,solved,2026-03-09 10:00,agent
+E-030,T-104,created,2026-03-03 11:30,customer
+E-031,T-104,reply,2026-03-03 16:40,agent
+E-032,T-104,solved,2026-03-03 16:50,agent
+E-040,T-105,created,2026-03-04 10:00,customer
+E-041,T-105,reply,2026-03-04 10:20,agent
+E-042,T-105,solved,2026-03-04 11:00,agent
+E-043,T-105,reopen,2026-03-04 15:00,customer
+E-044,T-105,solved,2026-03-05 10:10,agent
+E-050,T-106,created,2026-03-04 11:00,customer
+E-051,T-106,cancelled,2026-03-04 11:30,customer
+E-060,T-107,created,2026-03-05 17:00,customer
+E-061,T-107,customer_msg,2026-03-05 17:20,customer
+E-062,T-107,reply,2026-03-10 09:05,agent

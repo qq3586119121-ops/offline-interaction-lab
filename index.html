@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工单关掉了，SLA 为什么还是红的？ · 回声服务台</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="top">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#254ddf" rx="10"/><g fill="none" stroke-linecap="round" stroke-width="3" stroke="#fff"><path d="M9 16v5m6-11v17m6-15v12m6-8v4"/></g></svg>回声服务台<span>运营复盘</span></div>
+<button id="guide"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12v5m0-10v2"/></svg>计时规则</button>
+</div></header>
+<main>
+<section class="heading">
+<div><h1>服务时效复盘</h1><p id="context"></p></div>
+<div class="filters"><label>渠道<select id="channel"><option value="">全部渠道</option><option>电话</option><option>在线</option><option>邮件</option></select></label>
+<label>优先级<select id="priority"><option value="">全部优先级</option><option>高</option><option>中</option><option>低</option></select></label>
+<button id="reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>复位</button></div>
+</section>
+<section class="controls" aria-label="观察时点">
+<h2>观察时点</h2><div id="times" role="group" aria-label="六次快照"></div>
+<label class="timeEntry"><span>精确到分钟</span><input type="datetime-local" id="custom" aria-label="自定义观察时点，北京时间" min="2026-03-01T00:00" max="2026-03-10T18:00" step="60"></label></section>
+<p id="error" role="alert" hidden></p>
+<div id="results">
+<section class="overview" aria-label="统计概览">
+<div class="summary"><div><h2 id="rateLabel">SLA 达标率</h2><strong id="rate">—</strong><p id="sample"></p></div>
+<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" stroke="#4d67d1" fill="none" stroke-width="12"/>
+<circle id="arc" cx="60" cy="60" r="48" fill="none" stroke="#e3fa8b" stroke-width="12" pathLength="100" transform="rotate(-90 60 60)"/>
+<text x="60" y="65" fill="white" font-size="21" font-weight="bold" text-anchor="middle" id="fraction"></text></svg></div>
+<div class="status"><h2>有效工单</h2><div class="tally"><strong id="count"></strong><span id="cancel"></span></div><div id="segments" aria-hidden="true"></div><div id="legend"></div></div>
+<div class="breaches"><h2>超时分布</h2><div id="miss"></div><p id="overlap"></p></div>
+</section>
+<section class="listing" aria-label="查看逐单计时">
+<div class="sheetTop"><div><h2>工单明细 <span id="shown"></span></h2><p>点击分钟数，核对营业时段和原始事件。</p></div><div class="modes" role="group" aria-label="明细范围"><button id="all" aria-pressed="true">全部</button><button id="late" aria-pressed="false">只看超时</button></div></div>
+<div class="tableArea"><table><caption class="sr">复盘工单。首次响应限 240 营业分钟，最终解决限 480 营业分钟。</caption><thead><tr><th scope="col">工单 / 进线时间</th><th scope="col">渠道</th><th scope="col">优先级</th><th scope="col">负责人</th><th scope="col">首次响应 <small>≤ 240 分</small></th><th scope="col">最终解决 <small>≤ 480 分</small></th><th scope="col">SLA 结论</th></tr></thead><tbody id="tableBody"></tbody></table></div>
+<div id="empty" hidden></div><p id="audit"></p>
+</section></div>
+<footer>本页使用虚构业务数据。所有时间均为北京时间，周日与午休不计入营业分钟。</footer>
+<div class="sr" id="announce" role="status"></div>
+</main>
+<dialog id="drawer" aria-labelledby="drawerTitle"><div class="bar"><h2 id="drawerTitle"></h2><form method="dialog"><button id="close" aria-label="关闭详情">×</button></form></div><div id="content"></div></dialog>
+<script src="sla.js"></script><script src="dashboard.js"></script>
+</body></html>
