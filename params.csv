@@ -1,0 +1,4 @@
+case,length_m,intervals,x0_m,sigma_m,c1_mps,c2_mps,interface_m,stop_s,cfl
+fixed,1,400,0.3,0.04,2,2,,0.60,0.4
+free,1,400,0.3,0.04,2,2,,0.60,0.4
+interface,4,1600,1.5,0.05,2,1,2,0.50,0.4

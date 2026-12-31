@@ -1,0 +1,53 @@
+离线运行记录
+系统 Windows 11 AMD64，Node.js 官方 Windows x64 运行时，未安装项目依赖。使用相同的 node 可执行程序，命令以通用程序名记载。
+
+$ node --version
+v22.23.4
+
+$ node check.cjs
+ok 1 A t=0.05 静止高斯分成两个半幅脉冲 +0.5 在 x=0.2、+0.5 在 x=0.4
+ok 2 A t=0.20 左脉冲在固定端反相为 -0.5 在 x=0.1，右脉冲仍 +0.5 在 x=0.7
+ok 3 A t=0.50 两个反相脉冲在 x=0.7 叠加为 -1.0
+ok 4 A t=0.60 叠加后分开：-0.5 在 x=0.9 与 -0.5 在 x=0.5
+ok 5 A t=0.05 离散能量比 1.000000 在 1±0.002 内
+ok 6 A t=0.1 离散能量比 1.000000 在 1±0.002 内
+ok 7 A t=0.15 离散能量比 1.000000 在 1±0.002 内
+ok 8 A t=0.2 离散能量比 1.000000 在 1±0.002 内
+ok 9 A t=0.35 离散能量比 1.000000 在 1±0.002 内
+ok 10 A t=0.4 离散能量比 1.000000 在 1±0.002 内
+ok 11 A t=0.5 离散能量比 1.000000 在 1±0.002 内
+ok 12 A t=0.6 离散能量比 1.000000 在 1±0.002 内
+ok 13 B 自由端 t=0.20 反射脉冲不反相：+0.5 在 x=0.1
+ok 14 B 自由端能量比 1.000000 在 1±0.002 内
+ok 15 C 界面反射幅 -0.3338 ≈ -1/3
+ok 16 C 界面透射幅 0.6663 ≈ 2/3
+ok 17 解析能量：R² + (Z2/Z1)T² = 1/9 + 8/9 = 1
+ok 18 数值能量核对：R²+2T² = 0.9993 ≈ 1
+18 checks passed
+
+$ node verify.cjs
+fixed t=0.05 x=0.2 u=0.500001 peakX=0.2000
+fixed t=0.05 x=0.4 u=0.500001 peakX=0.4000
+fixed t=0.2 x=0.1 u=-0.499991 peakX=0.1000
+fixed t=0.5 x=0.7 u=-0.999912 peakX=0.7000
+fixed t=0.6 x=0.9 u=-0.499934 peakX=0.9000
+fixed t=0.6 x=0.5 u=-0.499937 peakX=0.5000
+fixed frames=1201 maxDeltaU=1.105e-14 maxDrift=7.661e-15 independentDrift=1.887e-15
+free t=0.2 x=0.1 u=0.499995 peakX=0.1000
+free frames=1201 maxDeltaU=1.382e-14 maxDrift=7.994e-15 independentDrift=2.220e-15
+interface t=0.5 x=1.5 u=-0.333428 peakX=1.4975
+interface t=0.5 x=2.25 u=0.666330 peakX=2.2500
+interface c2=1 peak R=-0.3338 T=0.6663 weighted power=0.999387
+interface frames=1001 maxDeltaU=1.232e-14 maxDrift=1.554e-14 independentDrift=2.776e-15
+interface c2=2 peak R=0.0000 T=1.0000 weighted power=1.000041
+interface frames=1001 maxDeltaU=1.530e-14 maxDrift=2.387e-14 independentDrift=3.664e-15
+interface c2=4 peak R=0.3334 T=1.3331 weighted power=0.999807
+interface frames=2001 maxDeltaU=5.329e-14 maxDrift=3.764e-14 independentDrift=2.887e-15
+PASS CSVs, 9 probes, 5 settings, 6405 time levels, invariant and analytic checks
+
+副本反例
+将 params.csv 的 'fixed,1,400' 改为 'fixed,1,401'，执行 node verify.cjs，进程退出码 1。未改交付原件。
+
+人工可见界面检查
+内置浏览器 1440 × 900 和 390 × 844 视口，本机回环静态服务加载本包原始文件。页面资源均来自同目录。未在实体手机上测量。
+固定端和自由端在 0.20 s、0.10 m 的读数分别为 −0.5000 和 +0.5000。0.50 s 慢介质 2.25 m 读数 +0.6663，快介质 3 m 读数 +1.3331。点选空间图后的探针为 0.4975 m，点时程后 0.30000 s，滑块向右一步为 0.30050 s。已试播放至自动停止、复位和实验图导出。三张 JPG 为实际图表导出，未做实体手机测量。

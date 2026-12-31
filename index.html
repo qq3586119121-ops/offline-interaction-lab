@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>脉冲过界之后，反射波为什么倒了过来？ · 澄江波动实验台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="row">
+<div class="wordmark"><svg width="44" height="38" viewBox="0 0 48 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 13h6q5 0 8-8q4-9 9 8t9 0q2-7 6-7h6M2 26h6q5 0 8-8q4-9 9 8t9 0q2-7 6-7h6"/></svg><h1>澄江波动实验台</h1><span>一维弦实验</span></div>
+<div class="group"><button id="instructions">实验指南</button><button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v7h7"/></svg>复位</button></div>
+</div></header>
+<main>
+<section class="setup" aria-label="实验条件">
+<div class="choose" role="group" aria-label="边界类型">
+<button id="fixed" aria-pressed="true"><span>A</span>固定端</button><button id="free" aria-pressed="false"><span>B</span>自由端</button><button id="interface" aria-pressed="false"><span>C</span>介质界面</button>
+</div>
+<div id="spec"></div>
+<label id="ratioBlock" hidden>波速比 c₂ / c₁ <select id="ratio"><option value="1">0.5 · 慢介质</option><option value="2">1 · 等速介质</option><option value="4">2 · 快介质</option></select></label>
+</section>
+<div class="instrument">
+<section class="left" aria-label="波形与时间控制">
+<div class="chartHead"><h2>空间波形 <span>u(x, t)</span></h2><div class="tag"><i></i><span id="state">已暂停</span><output id="clock" for="time">0.20000 s</output></div></div>
+<div class="legend"><span><i></i>数值场</span><span><i class="incoming"></i>入射</span><span><i class="reflected"></i>反射</span><span id="passKey" hidden><i class="through"></i>透射</span><label><input type="checkbox" checked id="analytic">解析分量</label></div>
+<svg id="field" aria-label="横轴为位置，纵轴为归一化位移。点击调整探针位置" role="img"></svg>
+<div class="playback">
+<div class="scrub"><span>0 s</span><input aria-label="实验时间" type="range" min="0" step="1" id="time"><span id="duration"></span></div>
+<div class="controlRow"><div class="group"><button id="before" aria-label="后退一步" title="后退一个时间步"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5L9 12l10 7Z"/></svg></button>
+<button id="play">播放</button>
+<button id="after" aria-label="前进一步" title="前进一个时间步"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button></div>
+<div id="moments" role="group" aria-label="跳到关键时刻"></div>
+</div></div>
+</section>
+<aside>
+<div class="asideHead"><h2>探针读数</h2><span id="node"></span></div>
+<div class="position"><label for="x">位置 x</label><input id="x" type="number" min="0" max="1" step="0.0025" inputmode="decimal"><span>m</span></div>
+<div class="reading"><span>归一化位移</span><output id="height" for="x time"></output></div>
+<div class="measurement" id="measured"></div>
+<div class="caption"><h3 id="insight"></h3><p id="why"></p></div>
+</aside>
+</div>
+<section class="trace">
+<div class="chartHead"><h2>探针时程 <span>u(t)</span></h2><span id="traceNote">点击曲线回看当时的空间波形</span></div>
+<svg id="history" aria-label="探针的位移随时间变化。点击定位到对应时刻" role="img"></svg>
+</section>
+<section class="data" aria-label="数值设置"><span id="grid"></span><span id="steps"></span><span id="err"></span><button id="export">导出实验图</button></section>
+<p class="foot">这是虚构水槽实验台上的一维弦模型，位移已归一化。所有读数来自本地数值计算。</p>
+</main>
+<dialog id="manual" aria-labelledby="title">
+<div class="chartHead"><h2 id="title">实验指南</h2><form method="dialog"><button aria-label="关闭指南">×</button></form></div>
+<p>先选固定端，在 0.20 秒观察左侧负脉冲。切到自由端，相同位置的读数变为正。再选择介质界面，将右侧波速从慢调到快，比较反射波的正负。</p>
+<h3>移动两条游标</h3>
+<p>点击或拖动上图定位探针，精确位置也可输入。下图是该位置从起始至终点的位移曲线，点击或拖动下图可跳到任意时刻。位置和时间均吸附到最近的数值网格。</p>
+<h3>读图</h3><p>青色实线是差分计算的总场。短划线、点线与点划线是对应解析分量。分量重合时，可取消勾选单看数值场。介质界面的 R 与 T 是位移幅比，透射幅度超过 1 时，应按阻抗比加权计算能量。</p>
+<h3>键盘与速度</h3><p>Tab 移动焦点，Enter 或空格按按钮。时间滑杆和位置输入框可用方向键逐格调节，Home 与 End 可到时间轴两端。每秒演示 0.05 秒物理时间。Esc 关闭指南。默认暂停，复位回到固定端 0.20 秒、0.10 米。</p>
+</dialog>
+<dialog id="printout" aria-labelledby="exportTitle">
+<div class="chartHead"><h2 id="exportTitle">实验记录</h2><form method="dialog"><button aria-label="关闭实验记录">×</button></form></div>
+<p id="exportStatus" role="status">正在绘制…</p>
+<div id="exportFrame"></div><a id="saveSvg" download="wave-record.svg">保存 SVG</a> <a id="saveJpg" download="wave-record.jpg" hidden>保存 JPG</a>
+</dialog>
+<script src="wave.js"></script><script src="dashboard.js"></script>
+</body></html>
