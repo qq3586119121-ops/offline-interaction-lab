@@ -1,0 +1,9 @@
+key,value,unit
+startCash,10,CNY
+price,6,CNY/item
+cost,2,CNY/item
+carryPrice,3,CNY/item
+capacity,12,item/day
+coldStorage,4,item
+shelfLife,1,night
+horizon,5,day

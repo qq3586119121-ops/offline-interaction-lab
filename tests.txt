@@ -1,0 +1,50 @@
+离线运行记录
+系统 Windows 11 AMD64，Node.js 官方 Windows x64 运行时，未安装项目依赖。使用相同的 node 可执行程序，命令以通用程序名记载。
+
+$ node --version
+v22.23.4
+
+$ node check.cjs
+ok 1  day 1 affordability
+ok 2  optimal terminal cash and deterministic plan
+ok 3  nonterminal states in uniform mode
+ok 4  greedy cash and plan
+ok 5  no storage
+ok 6  feasible production sequences
+ok 7  day 1 closing cash
+ok 8  day 2 closing cash
+ok 9  day 3 closing cash
+ok 10  day 4 closing cash
+ok 11  day 5 closing cash
+ok 12  sales
+ok 13  day two prep
+ok 14  day three FIFO
+ok 15  zero discard
+ok 16  final inventory
+ok 17  five idle days
+17 checks passed | uniform baseline
+ok 18  half-price plan and state count
+ok 19  daily cash after 50% discount
+ok 20  revenue from twelve fresh and one old
+ok 21  20 tied optima under uniform prices
+ok 22  cash overrun is blocked
+ok 28  last day clears stock
+ok 29  expired stock cannot be carried again
+ok 30  capacity overflow
+ok 31  remaining choices restore after undo
+ok 32  day two missed opportunity cannot be recovered
+32 checks passed | total with boundaries
+
+$ node verify.cjs
+half storage=4 {"feasible":130417,"value":179,"bestCount":1,"plan":[5,7,12,12,7],"states":293,"transitions":141299}
+half storage=0 {"feasible":130417,"value":178,"bestCount":1,"plan":[5,6,12,12,7],"states":130,"transitions":141299}
+uniform storage=4 {"feasible":130417,"value":182,"bestCount":20,"plan":[5,7,12,12,7],"states":176,"transitions":141299}
+uniform storage=0 {"feasible":130417,"value":178,"bestCount":1,"plan":[5,6,12,12,7],"states":130,"transitions":141299}
+PASS independent CSV reconstruction and 13260 local FIFO checks
+
+副本反例
+将 demand.csv 的 '3,13,' 改为 '3,12,'，执行 node verify.cjs，进程退出码 1。未改交付原件。
+
+人工可见界面检查
+内置浏览器 1440 × 900 和 390 × 844 视口，本机回环静态服务加载本包原始文件。页面资源均来自同目录。未在实体手机上测量。
+半价局终值 179 元，统一售价对照 182 元。逐日预览未提前记账。撤回第三天后回到 52 元和 1 个隔夜库存。贪心局 178 元，从第二天重试后达到 179 元。方向键、加减、切换最优与贪心、重开及 Esc 取消已手动核对。

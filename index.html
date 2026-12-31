@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>凌晨四点的面包房 · 五日排产</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+<defs>
+<symbol id="loaf" viewBox="0 0 70 50">
+ <path fill="#ce692a" stroke="#552d24" stroke-width="3" d="M6 33C4 16 13 7 34 6Q65 4 66 31Q67 43 54 44H20Q7 44 6 33Z"/>
+ <path fill="#f1aa48" d="M8 29Q8 10 33 8Q57 6 63 24Q64 35 36 37Q10 37 8 29Z"/>
+ <path d="M22 12q8 3 8 13M35 10q9 2 10 13M48 11q8 2 9 9" stroke-width="5" stroke-linecap="round" stroke="#ffdf8a" fill="none"/>
+ <path stroke-linecap="round" d="M14 26l1 -2M18 30h2M53 30h2M42 33h2" stroke="#af4e1d" stroke-width="2"/>
+</symbol>
+<symbol id="spark" viewBox="0 0 20 20"><path d="M10 0Q10 10 20 10Q10 10 10 20Q10 10 0 10Q10 10 10 0" fill="#ffe6a7"/></symbol>
+<symbol id="row" viewBox="0 0 120 46"><use href="#loaf" x="0" y="0" width="57" height="41"/><use href="#loaf" x="54" y="0" width="57" height="41"/></symbol>
+<symbol id="restartIcon" viewBox="0 0 24 24"><path d="m2 6 1 7 6-3M4 12a8.4 8.4 0 1 1 3 7"/></symbol>
+<symbol id="infoIcon" viewBox="0 0 24 24"><path d="M12 6v12M2 5Q7 3 12 6Q17 3 22 5V19Q17 17 12 20Q7 17 2 19Z"/></symbol>
+<symbol id="undoIcon" viewBox="0 0 24 24"><path d="M9 4L3 10L9 16M3 10H14Q22 10 20 17Q19 21 14 21H12"/></symbol>
+</defs></svg>
+<header><div class="brand"><svg aria-hidden="true"><use href="#loaf"/></svg><h1>凌晨四点的面包房</h1></div>
+<div class="actions"><button id="rules"><svg aria-hidden="true"><use href="#infoIcon"/></svg>玩法</button><button id="reset"><svg aria-hidden="true"><use href="#restartIcon"/></svg>重开</button></div></header>
+<main>
+<section id="forecast" aria-label="五天需求与排产进度"><div class="forecastLabel"><span>街区预订</span><b>五日挑战</b></div><ol id="days"></ol></section>
+<div class="desk">
+<section class="store" aria-label="面包房">
+<div class="art">
+<svg viewBox="0 0 740 345" aria-label="清晨街角的小面包房。烤炉旁的面包师、待出炉的面包和一只橘猫。" role="img">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#24274d"/><stop offset=".57" stop-color="#73669b"/><stop offset="1" stop-color="#f4a38d"/></linearGradient>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#bc602e"/><stop offset=".52" stop-color="#ffcc73"/><stop offset="1" stop-color="#efa64d"/></linearGradient>
+ <radialGradient id="fire"><stop stop-color="#fff8ae"/><stop offset=".65" stop-color="#ff8d36"/><stop offset="1" stop-color="#752820"/></radialGradient>
+ <pattern id="brick" x="0" y="5" width="52" height="26" patternUnits="userSpaceOnUse"><path d="M0 0H52M0 13H52M8 0V13M34 13V26" fill="none" stroke="#8e301c" opacity=".17" stroke-width="2"/></pattern>
+ <pattern id="stripe" width="76" height="80" x="0" y="0" patternUnits="userSpaceOnUse"><path fill="#b7442b" d="M0 0h38v80H0Z"/><path fill="#ffdda7" d="M38 0h38v80H38Z"/><path fill="#fff1b9" opacity=".34" d="M0 6H76V13H0Z"/></pattern>
+ <pattern id="scallop" width="76" height="80" patternUnits="userSpaceOnUse"><path fill="#9f3523" d="M0 25H38V48a19 17 0 0 1-38 0Z"/><path fill="#f6c27d" d="M38 25H76V48a19 17 0 0 1-38 0Z"/></pattern>
+ <pattern id="town" width="85" height="98" patternUnits="userSpaceOnUse"><path fill="#f6c47e" d="M6 16h10v16H6ZM31 16h10v16H31ZM65 47h9v13h-9ZM32 72h10v16H32Z"/></pattern>
+ <path id="roofline" d="M0 196l27-30 38 30v-68l26-27 26 27v212H0ZM610 175l21-30 25 30v-41l38-34 46 34v195H610Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H740V345H0Z"/>
+<circle cx="66" cy="64" r="25" fill="#fff1ba"/><circle cx="55" cy="53" r="23" fill="#393462"/>
+<g fill="#ffecb6">
+ <use href="#spark" x="17" y="89" width="12" height="12"/><use href="#spark" x="90" y="19" width="11" height="11"/><use href="#spark" x="685" y="56" width="13" height="13"/>
+ <circle cx="15" cy="21" r="2"/><circle cx="50" cy="113" r="1.8"/><circle cx="709" cy="21" r="2"/><circle cx="666" cy="41" r="1.6"/>
+</g>
+<path fill="#8576ac" d="M0 144q10-12 20-9q28-23 42 3h27l16 11H0ZM633 99q14-13 26-9q14-26 37 0q12-7 19 2l25-2v10Z"/>
+<use href="#roofline" fill="#353355"/><use href="#roofline" fill="url(#town)"/>
+<path fill="#262743" d="M0 280H740V345H0Z"/>
+<g fill="#73576c" stroke="#2b2644" stroke-width="3"><path d="M0 307H740V345H0Z"/><path d="M0 326H740M65 307l-20 19m110-19-13 19m65-19-11 19m87-19-4 19m72-19v19m89-19 8 19m86-19 12 19m80-19 14 19m55-19 20 19M95 327l-26 18m95-18-16 18m104-18-7 18m66-18v18m92-18 6 18m76-18 14 18m80-18 14 18m63-18 15 18"/></g>
+<g stroke="#4b2926" stroke-width="4" stroke-linejoin="round">
+ <rect x="109" y="-6" width="523" height="318" rx="8" fill="#ab4827"/>
+ <path fill="#743120" d="M134 12H608V310H134Z"/>
+ <path fill="url(#wall)" d="M147 14H595V251H147Z"/>
+ <path stroke="none" fill="url(#brick)" d="M147 14H595V251H147Z"/>
+ <path fill="#904328" d="M146 63H596V85H146Z" opacity=".25" stroke="none"/>
+ <path fill="#67372a" d="M151 91H287V206H151Z"/>
+ <path d="M162 104H274V198H162Z" fill="#854024" stroke="none"/>
+ <use href="#row" x="164" y="102" width="114" height="47"/><use href="#row" x="164" y="151" width="114" height="47"/>
+ <path fill="#b66331" d="M154 141H285V151H154ZM154 192H285V202H154Z"/>
+ <path d="M172 61v25M267 61v25M502 62v25" stroke-width="3"/>
+ <path fill="#ffe19a" d="M155 90q16-26 34 0ZM250 90q16-26 34 0ZM483 90q16-26 37 0Z"/>
+ <path fill="#ae4624" d="M435 211v-55a73 52 0 0 1 146 0v55Z"/>
+ <path fill="#6d2f24" stroke-width="2.5" d="M450 205v-47a58 42 0 0 1 116 0v47Z"/>
+ <path fill="url(#fire)" d="M462 198v-39a46 33 0 0 1 92 0v39Z"/>
+ <path d="M444 132l14 10m8-29 12 14m29-23v14m31-13-7 16m27-4-11 13m26 1-13 11" stroke-width="3"/>
+ <g id="flame" fill="#ffd356" stroke="none"><path d="M472 193q-8-11 9-29q-1 13 7 11q14-20 7-26q21 11 18 28q13-4 17-21q18 27 10 37Z"/><path fill="#ffed9e" d="M487 192q3-11 13-18q-1 5 6 10l10-11q12 13 10 19Z"/></g>
+ <path fill="#f4b85a" d="M461 202h93v9h-93Z"/>
+ <g id="chef">
+  <path fill="#fff0c1" d="M305 225q-3-60 48-61q55-2 57 61"/>
+  <path fill="#32756e" d="M322 216v-27h10v-20h11v20h30v-20h10v20h10v31"/>
+  <path fill="#713c2a" d="M307 142q-10-29 11-43q43-27 81 6q16 18 0 42"/>
+  <path fill="#f7b67c" d="M315 131q-18-5-13 12q2 10 14 9q8 26 42 26q31 0 40-25q11 0 12-10q1-14-12-12q-9-3-12-21q-19 14-58 9q-5 11-13 12Z"/>
+  <path fill="#fff4cf" d="M313 111l-1-11c-26-5-14-40 10-36c7-22 46-22 53-7c33-14 50 32 24 41l-2 13q-39-9-84 0Z"/>
+  <path fill="none" d="M313 102q42-9 83-1m-56-5-3-11m37 10 3-13" stroke-width="2.5"/>
+  <g id="eyes" fill="#392921" stroke="none"><ellipse cx="336" cy="138" rx="4" ry="5"/><ellipse cx="376" cy="138" rx="4" ry="5"/></g>
+  <path fill="none" d="M350 152q7 8 15-1" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#df8053" stroke="none"><ellipse cx="328" cy="149" rx="7" ry="4"/><ellipse cx="385" cy="149" rx="7" ry="4"/></g>
+  <path fill="#f7b67c" d="M312 193q-15-13-21 1q-3 15 12 19h15q10-13-6-20Zm90-1q17-10 21 4q0 16-26 16q-12-11 5-20Z"/>
+ </g>
+ <path fill="#974a2d" d="M136 215H606V307H136Z"/>
+ <path fill="#da833f" d="M119 207H622V223H119ZM113 293H627V306H113Z"/>
+ <path fill="#442729" d="M158 226H583V288H158Z"/>
+ <g id="breadTray"></g>
+ <path stroke="#f9cd7c" stroke-width="1.6" opacity=".35" d="M215 229L166 286M229 229L183 286M502 229L455 286M568 229L521 286"/>
+ <path fill="#38222a" d="M92-4H649V47H92Z"/>
+ <path fill="url(#scallop)" stroke="none" d="M76 25H660V69H76Z"/>
+ <path fill="url(#stripe)" d="M103-5H637L663 37H74Z"/>
+ <path fill="#f6d898" d="M10 311l13-66 42-5 15 71Z"/>
+ <path fill="#2b574d" d="M11 313l11-67h41l10 67Z"/>
+ <g id="cat">
+  <path fill="none" d="M682 299q38 8 36-16q-3-17-14-8" stroke-width="13" stroke-linecap="round"/><path d="M682 299q38 8 36-16q-3-17-14-8" stroke="#eb8d3b" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path fill="#f39840" d="M646 309q-4-35 22-48q23 3 26 47Z"/>
+  <path fill="#ffa854" d="M642 247l3-22 15 14q10-3 16 0l18-11-1 24q6 27-28 25q-34 1-23-30Z"/>
+  <path stroke="#9b4025" d="M660 241l1 6m7-7v7m9-5-1 5m11 45-5 2m6 6h-6" stroke-width="3.5"/>
+  <path d="M651 256q4 6 9 0m14 0q5 6 9 0m-19 7h5m-2 0v4" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  <path d="M655 306q7-35 19 0" stroke="#ffe0a3" stroke-width="7" fill="none"/>
+ </g>
+</g>
+<text id="shopTime" x="42" y="270" text-anchor="middle" font-size="12" fill="#fff3c7" font-family="monospace">04:00</text>
+<use href="#loaf" x="26" y="275" width="33" height="25"/>
+<g id="steam" fill="none" stroke="#fff5bf" stroke-width="3" stroke-linecap="round" opacity=".92"><path d="M505 137q-12-8-2-17q7-5-1-14m14 32q-7-5 1-13q5-6 1-12"/></g>
+</svg>
+</div>
+<div class="ledger">
+ <div><span>手头现金</span><b id="cash">¥10</b></div>
+ <div><span>隔夜库存</span><b id="old">0 个</b></div>
+ <div><span>累计报废</span><b id="discard">0 个</b></div>
+</div>
+</section>
+<section class="order" aria-label="今日排产">
+<div class="titleline"><span id="progress"></span><button id="mode" aria-haspopup="dialog">隔夜半价 ⇄</button></div>
+<h2 id="headline"></h2>
+<div id="planner">
+<p id="limit"></p>
+<div class="quantity"><button id="less" aria-label="减一个">−</button><output id="amount" for="batch"></output><button id="more" aria-label="加一个">+</button></div>
+<label for="batch" class="sr">今日产量</label>
+<input id="batch" type="range" min="0" max="5" step="1" value="5">
+<div class="ticks"><span>0 个</span><span id="max"></span></div>
+<div id="calc"></div>
+<button id="settle" class="major">开炉营业</button>
+</div>
+<div id="finish" hidden></div>
+</section></div>
+<div class="status"><span id="live" role="status"></span><button id="undo"><svg aria-hidden="true"><use href="#undoIcon"/></svg>撤回一天</button></div>
+<section class="accounts">
+<div class="tabs" role="group" aria-label="复盘方式">
+<button aria-pressed="true" id="showHistory">营业账簿</button>
+<button aria-pressed="false" id="showCompare">策略对照</button>
+</div>
+<div id="journal"></div>
+<div id="compare" hidden>
+<div class="chartIntro"><div><h2>每天打烊，还剩多少钱？</h2><p id="difference"></p></div>
+<div class="curves" role="group" aria-label="查看策略明细">
+<button id="best" aria-pressed="true"><i></i>最优</button>
+<button id="greed" aria-pressed="false"><i></i>贪心</button>
+</div></div>
+<div id="chart"></div>
+<div id="detail"></div>
+</div>
+</section>
+<footer>五天之后，以手头现金定胜负。面包售完不补，现金不足不能赊账。</footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><form method="dialog"><button class="exit" aria-label="关闭">×</button></form><h2 id="modalTitle"></h2><div id="contents"></div></dialog>
+<script src="bakery.js"></script>
+<script src="game.js"></script>
+</body></html>
