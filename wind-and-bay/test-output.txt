@@ -1,0 +1,5 @@
+$ node --version
+v22.23.4
+$ node verify.cjs
+PASS timeline | frame 0..199 | t50=0 t100=0.5 t150=1 | 12 shutters | 540 wave traces
+PASS WebM | 960x540 VP8 | 200 frames | 8 cues | 0..7960 ms at 40 ms | 8000 ms | 5273365 bytes
