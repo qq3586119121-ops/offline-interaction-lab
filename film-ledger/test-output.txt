@@ -1,0 +1,5 @@
+$ node --version
+v22.23.4
+$ node verify.cjs
+PASS | 48 views | 6 of 8 in Q1 | net 13050 / average 8000 = 1.63125 | days 55.17
+S01 + S02 | 4800 / 4800 = 1 | days 90 | arithmetic mean rejected
