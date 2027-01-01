@@ -1,0 +1,6 @@
+$ node --version
+v22.23.4
+$ node verify.cjs
+PASS | 13 options | 169 change and cancel paths | no double count
+book 208 + print 16 + shipping 12 = 236 | funded 20016 / 20000 | 100.08%
+last copy | stale submit rejected | 20000 | 147 readers | 0 left
