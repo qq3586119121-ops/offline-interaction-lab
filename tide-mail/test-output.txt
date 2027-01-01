@@ -1,0 +1,7 @@
+$ node --version
+v22.23.4
+$ node verify.cjs
+PASS 9999 deterministic decks | 256 x 4 finishes | 16400 turn checks incl. replay fixture
+seed 0428 3102452650377416
+fixture won 16 4 [[0,10,3,3],[1,2,1,0],[1,2,1,0]]
+screen trace 0428 | 10 turns, 8 pairs, 1 tide on turn 3 | won
