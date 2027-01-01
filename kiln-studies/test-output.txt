@@ -1,0 +1,14 @@
+$ node --version
+v22.23.4
+$ node verify.cjs
+青岚瓶 318 214 88 7 mm (height diameter mouth lip)
+QH·01 full | welded vertices 19154 | triangles 38304 | edge faults 0 | Euler 2
+QH·01 section | welded vertices 9723 | triangles 19442 | edge faults 0 | Euler 2
+赭砂罐 218 270 146 10 mm (height diameter mouth lip)
+QH·02 full | welded vertices 16274 | triangles 32544 | edge faults 0 | Euler 2
+QH·02 section | welded vertices 8259 | triangles 16514 | edge faults 0 | Euler 2
+玄羽觚 346 196 196 6 mm (height diameter mouth lip)
+QH·03 full | welded vertices 20594 | triangles 41184 | edge faults 0 | Euler 2
+QH·03 section | welded vertices 10451 | triangles 20898 | edge faults 0 | Euler 2
+pedestal | welded vertices 1082 | triangles 2160 | edge faults 0 | Euler 2
+PASS | 3 records, 7 meshes, 171046 triangles. Manual presentation checks are separate.
